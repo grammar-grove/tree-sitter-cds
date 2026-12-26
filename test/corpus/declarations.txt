@@ -1,0 +1,222 @@
+================================================================================
+Namespace and using
+================================================================================
+
+namespace my.shop;
+using { Currency, managed as m } from '@sap/cds/common';
+using other.thing as t from './other';
+using from './x';
+
+--------------------------------------------------------------------------------
+
+(cds
+  (namespace
+    (simple_path
+      (identifier)
+      (identifier)))
+  (using
+    (artifact_import
+      (definition_reference
+        (identifier)))
+    (artifact_import
+      (definition_reference
+        (identifier))
+      (identifier))
+    (single_quote_string))
+  (using
+    (artifact_import
+      (definition_reference
+        (identifier)
+        (identifier))
+      (identifier))
+    (single_quote_string))
+  (using
+    (single_quote_string)))
+
+================================================================================
+Entity with key, types and modifiers
+================================================================================
+
+entity Books : managed {
+  key ID : Integer;
+  title  : localized String(111) not null;
+  price  : Decimal(9, 2) default 0;
+  virtual rating : Integer;
+  total  : Integer = price * stock stored;
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (include_list
+      (simple_path
+        (identifier)))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier)))
+      (element_definition
+        (name)
+        (type_reference
+          (simple_path
+            (identifier))
+          (type_argument
+            (number)))
+        (default_and_nullability
+          (nullability
+            (null))))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (type_argument
+          (number))
+        (type_argument
+          (number))
+        (default_and_nullability
+          (default_value
+            (number))))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier)))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (calc_element_assignment
+          (binary_expression
+            (value_path
+              (identifier))
+            (value_path
+              (identifier))))))))
+
+================================================================================
+Associations and compositions
+================================================================================
+
+entity A {
+  author : Association to Authors;
+  items : Composition of many Items on items.parent = $self;
+  tags : Association[0..1] to Tag;
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (association_to
+          (simple_path
+            (identifier))))
+      (element_definition
+        (name)
+        (composition_of
+          (simple_path
+            (identifier))
+          (binary_condition
+            (value_path
+              (identifier)
+              (identifier))
+            (value_path
+              (identifier)))))
+      (element_definition
+        (name)
+        (association_to
+          (cardinality
+            (number)
+            (number))
+          (simple_path
+            (identifier)))))))
+
+================================================================================
+Types, enums and aspects
+================================================================================
+
+type Money { amount : Decimal; currency : String(3); }
+type Status : Integer enum { open = 1; closed = 2; };
+type Tags : array of String;
+aspect named { name : String; }
+
+--------------------------------------------------------------------------------
+
+(cds
+  (type_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier)))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (type_argument
+          (number)))))
+  (type_definition
+    (name
+      (identifier))
+    (simple_path
+      (identifier))
+    (element_enum_definition
+      (enum_symbol_definition
+        (identifier)
+        (number))
+      (enum_symbol_definition
+        (identifier)
+        (number))))
+  (type_definition
+    (name
+      (identifier))
+    (many)
+    (type_reference
+      (simple_path
+        (identifier))))
+  (aspect_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))))))
+
+================================================================================
+Delimited identifiers and text blocks
+================================================================================
+
+entity ![Weird Name] {
+  key "id" : Integer;
+  t : String default ```
+multi
+```;
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier)))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (default_and_nullability
+          (default_value
+            (text_block)))))))

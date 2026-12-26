@@ -1,0 +1,163 @@
+================================================================================
+Annotate with nested values
+================================================================================
+
+annotate Service.Books with @(
+  UI: {
+    SelectionFields: [ ID, price ],
+    LineItem: [ { $Type: 'UI.DataField', Value: author.name } ],
+    HeaderInfo #detail : { TypeName: '{i18n>Book}' }
+  }
+) {
+  ID @UI.Hidden;
+  title @title: '{i18n>Title}';
+};
+
+--------------------------------------------------------------------------------
+
+(cds
+  (annotate_artifact
+    (definition_reference
+      (identifier)
+      (identifier))
+    (annotation
+      (annotation_group
+        (annotation_group_item
+          (annotation_path
+            (identifier))
+          (annotation_value
+            (annotation_named_value
+              (annotation_path
+                (identifier))
+              (annotation_value
+                (annotation_value
+                  (annotation_path
+                    (identifier)))
+                (annotation_value
+                  (annotation_path
+                    (identifier)))))
+            (annotation_named_value
+              (annotation_path
+                (identifier))
+              (annotation_value
+                (annotation_value
+                  (annotation_named_value
+                    (annotation_path
+                      (identifier))
+                    (annotation_value
+                      (single_quote_string)))
+                  (annotation_named_value
+                    (annotation_path
+                      (identifier))
+                    (annotation_value
+                      (annotation_path
+                        (identifier)
+                        (identifier)))))))
+            (annotation_named_value
+              (annotation_path
+                (identifier)
+                (annotation_variant
+                  (identifier)))
+              (annotation_value
+                (annotation_named_value
+                  (annotation_path
+                    (identifier))
+                  (annotation_value
+                    (single_quote_string)))))))))
+    (annotate_element
+      (identifier)
+      (annotation
+        (annotation_path
+          (identifier)
+          (identifier))))
+    (annotate_element
+      (identifier)
+      (annotation
+        (annotation_path
+          (identifier))
+        (annotation_value
+          (single_quote_string))))))
+
+================================================================================
+Annotation definitions and element annotations
+================================================================================
+
+annotation foo : String;
+entity E {
+  s : String @title: 'y' default 'x';
+  f : Integer @Common.FieldControl: #Mandatory;
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (annotation_definition
+    (name
+      (identifier))
+    (simple_path
+      (identifier)))
+  (entity_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (annotation
+          (annotation_path
+            (identifier))
+          (annotation_value
+            (single_quote_string)))
+        (default_and_nullability
+          (default_value
+            (single_quote_string))))
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))
+        (annotation
+          (annotation_path
+            (identifier)
+            (identifier))
+          (annotation_value
+            (identifier)))))))
+
+================================================================================
+Extend
+================================================================================
+
+extend entity my.Authors with { nickname : String; }
+extend service S with { entity F { key a : Integer; }; };
+extend my.Books with { isbn : String; };
+
+--------------------------------------------------------------------------------
+
+(cds
+  (extend_structure
+    (definition_reference
+      (identifier)
+      (identifier))
+    (element_definition
+      (name)
+      (simple_path
+        (identifier))))
+  (extend_service
+    (definition_reference
+      (identifier))
+    (entity_definition
+      (name
+        (identifier))
+      (element_definitions
+        (element_definition
+          (name)
+          (simple_path
+            (identifier))))))
+  (extend_artifact
+    (definition_reference
+      (identifier)
+      (identifier))
+    (element_definition
+      (name)
+      (simple_path
+        (identifier)))))

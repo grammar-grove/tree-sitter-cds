@@ -1,0 +1,5 @@
+tree-sitter-cds
+Copyright 2024 SAP SE or an SAP affiliate company and tree-sitter-cds contributors
+
+Taken from https://github.com/SAP-archive/tree-sitter-cds under the Apache License 2.0 (LICENSE-Apache-2.0) and
+modified by Grammar Grove: queries/highlights.scm and queries/tags.scm.

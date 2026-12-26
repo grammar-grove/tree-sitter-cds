@@ -1,0 +1,220 @@
+================================================================================
+Select with clauses
+================================================================================
+
+entity V as select from Books {
+  *, author.name as authorName,
+  count(*) as cnt : Integer
+} where price > 10 and title like '%a%'
+  group by ID
+  having count(*) > 1
+  order by title asc nulls last
+  limit 10 offset 2;
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (query_expression
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (from_path
+                  (identifier)))))
+          (select_item_list
+            (select_item)
+            (select_item
+              (value_path
+                (identifier)
+                (identifier))
+              (identifier))
+            (select_item
+              (value_path
+                (identifier)
+                (path_arguments))
+              (identifier)
+              (type_reference
+                (simple_path
+                  (identifier)))))
+          (where_clause
+            (binary_condition
+              (binary_condition
+                (value_path
+                  (identifier))
+                (number))
+              (predicate_condition
+                (value_path
+                  (identifier))
+                (single_quote_string))))
+          (group_by_clause
+            (value_path
+              (identifier)))
+          (having_clause
+            (binary_condition
+              (value_path
+                (identifier)
+                (path_arguments))
+              (number)))))
+      (order_by_clause
+        (order_by_spec
+          (value_path
+            (identifier))))
+      (limit_clause
+        (number)
+        (number)))))
+
+================================================================================
+Joins, union and subquery
+================================================================================
+
+view E as select from A as a inner join B as b on a.id = b.id { a.x, b.y };
+entity U as select from A union all select from B;
+entity S as select from (select from A { x }) as t { x };
+
+--------------------------------------------------------------------------------
+
+(cds
+  (view_definition
+    (name
+      (identifier))
+    (query_expression
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (from_path
+                  (identifier))
+                (identifier))
+              (join_op)
+              (table_expression
+                (table_term
+                  (from_path
+                    (identifier))
+                  (identifier)))
+              (binary_condition
+                (value_path
+                  (identifier)
+                  (identifier))
+                (value_path
+                  (identifier)
+                  (identifier)))))
+          (select_item_list
+            (select_item
+              (value_path
+                (identifier)
+                (identifier)))
+            (select_item
+              (value_path
+                (identifier)
+                (identifier))))))))
+  (entity_definition
+    (name
+      (identifier))
+    (query_expression
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (from_path
+                  (identifier)))))))
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (from_path
+                  (identifier)))))))))
+  (entity_definition
+    (name
+      (identifier))
+    (query_expression
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (query_expression
+                  (query_term
+                    (query_primary
+                      (query_source
+                        (table_expression
+                          (table_term
+                            (from_path
+                              (identifier)))))
+                      (select_item_list
+                        (select_item
+                          (value_path
+                            (identifier)))))))
+                (identifier))))
+          (select_item_list
+            (select_item
+              (value_path
+                (identifier)))))))))
+
+================================================================================
+Parameters, infix filter and cast
+================================================================================
+
+entity P(minPrice : Decimal) as select from Books[stock > 0] {
+  cast(price as String(10)) as p,
+  case when stock > 0 then 'in' else 'out' end as a
+} where price >= :minPrice;
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (parameter_list
+      (parameter_definition
+        (name)
+        (type_reference
+          (simple_path
+            (identifier)))))
+    (query_expression
+      (query_term
+        (query_primary
+          (query_source
+            (table_expression
+              (table_term
+                (from_path
+                  (identifier)
+                  (cardinality_and_filter
+                    (binary_condition
+                      (value_path
+                        (identifier))
+                      (number)))))))
+          (select_item_list
+            (select_item
+              (function_cast
+                (value_path
+                  (identifier))
+                (type_reference
+                  (simple_path
+                    (identifier))
+                  (type_argument
+                    (number))))
+              (identifier))
+            (select_item
+              (case_expression
+                (binary_condition
+                  (value_path
+                    (identifier))
+                  (number))
+                (single_quote_string)
+                (single_quote_string))
+              (identifier)))
+          (where_clause
+            (binary_condition
+              (value_path
+                (identifier))
+              (parameter_ref
+                (value_path
+                  (identifier))))))))))

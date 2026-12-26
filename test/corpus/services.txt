@@ -1,0 +1,152 @@
+================================================================================
+Service with projection and actions
+================================================================================
+
+@path: '/browse'
+service CatalogService {
+  @readonly entity Books as projection on my.Books excluding { createdBy };
+  action submit(book : Books:ID, quantity : Integer) returns { stock : Integer };
+  function ratings(id : UUID) returns array of Integer;
+  event Ordered : { quantity : Integer; };
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (annotation
+    (annotation_path
+      (identifier))
+    (annotation_value
+      (single_quote_string)))
+  (service_definition
+    (name
+      (identifier))
+    (annotation
+      (annotation_path
+        (identifier)))
+    (entity_definition
+      (name
+        (identifier))
+      (projection_clause
+        (from_path
+          (identifier)
+          (identifier))
+        (excluding_clause
+          (simple_path
+            (identifier)))))
+    (action_definition
+      (name
+        (identifier))
+      (parameter_list
+        (parameter_definition
+          (name)
+          (type_reference
+            (simple_path
+              (identifier))
+            (simple_path
+              (identifier))))
+        (parameter_definition
+          (name)
+          (type_reference
+            (simple_path
+              (identifier)))))
+      (return_type
+        (element_definitions
+          (element_definition
+            (name)
+            (simple_path
+              (identifier))))))
+    (function_definition
+      (name
+        (identifier))
+      (parameter_list
+        (parameter_definition
+          (name)
+          (type_reference
+            (simple_path
+              (identifier)))))
+      (return_type
+        (many)
+        (type_reference
+          (simple_path
+            (identifier)))))
+    (event_definition
+      (name
+        (identifier))
+      (element_definitions
+        (element_definition
+          (name)
+          (simple_path
+            (identifier)))))))
+
+================================================================================
+Bound actions
+================================================================================
+
+entity Orders { key id : UUID; } actions {
+  action cancel(reason : String);
+  function total() returns Integer;
+};
+
+--------------------------------------------------------------------------------
+
+(cds
+  (entity_definition
+    (name
+      (identifier))
+    (element_definitions
+      (element_definition
+        (name)
+        (simple_path
+          (identifier))))
+    (bound_actions
+      (action_definition
+        (name
+          (identifier))
+        (parameter_list
+          (parameter_definition
+            (name)
+            (type_reference
+              (simple_path
+                (identifier))))))
+      (function_definition
+        (name
+          (identifier))
+        (parameter_list)
+        (return_type
+          (type_reference
+            (simple_path
+              (identifier))))))))
+
+================================================================================
+Context
+================================================================================
+
+context sales {
+  entity Orders {
+    Items : Composition of many { key pos : Integer; qty : Integer; };
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(cds
+  (context_definition
+    (name
+      (identifier))
+    (entity_definition
+      (name
+        (identifier))
+      (element_definitions
+        (element_definition
+          (name)
+          (composition_of
+            (element_definitions
+              (element_definition
+                (name)
+                (simple_path
+                  (identifier)))
+              (element_definition
+                (name)
+                (simple_path
+                  (identifier))))))))))

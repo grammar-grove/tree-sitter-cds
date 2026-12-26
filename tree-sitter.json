@@ -1,0 +1,32 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "cds",
+      "camelcase": "Cds",
+      "title": "CDS",
+      "scope": "source.cds",
+      "path": ".",
+      "file-types": ["cds", "cdl"],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
+      "injections": "queries/injections.scm",
+      "injection-regex": "^cds$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0 AND MIT",
+    "description": "SAP CAP CDS grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Andre Meyering",
+        "email": "andre.meyering@sap.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-cds"
+    }
+  }
+}
